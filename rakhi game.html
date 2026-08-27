@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raksha Bandhan Game</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #fff5f5;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .card {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+        }
+
+        .title {
+            color: #d97706;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            background-color: #dc2626;
+            color: #ffffff;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .btn:hover {
+            background-color: #b91c1c;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-card {
+            background-color: #ffffff;
+            padding: 24px;
+            border-radius: 16px;
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .option-card {
+            border: 2px solid #fee2e2;
+            border-radius: 12px;
+            padding: 12px;
+            cursor: pointer;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .option-card:hover {
+            transform: scale(1.03);
+            border-color: #dc2626;
+        }
+
+        .option-label {
+            margin-top: 8px;
+            font-weight: bold;
+            text-transform: capitalize;
+        }
+
+        .money-input {
+            width: 80%;
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            margin: 15px 0;
+        }
+
+        .game-area {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            height: 600px;
+            background-color: #ffffff;
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .plate-area {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-grow: 1;
+        }
+
+        .game-img {
+            width: 120px;
+            height: 120px;
+            object-fit: contain;
+        }
+
+        .plate-img {
+            width: 220px;
+            height: 220px;
+            object-fit: contain;
+        }
+
+        .sliding-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .slide-from-top {
+            animation: slideDown 1s forwards;
+        }
+
+        .slide-from-bottom {
+            animation: slideUp 1s forwards;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-150px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(150px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .restart-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: #4b5563;
+            color: #ffffff;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. HOME SCREEN -->
+    <div id="homeScreen" class="card">
+        <h1 class="title">Raksha Bandhan Celebration</h1>
+        <button class="btn" onclick="showScreen('giftModal')">Start Game</button>
+    </div>
+
+    <!-- 2. GIFT SELECT POPUP -->
+    <div id="giftModal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <h2>What is your gift for sister?</h2>
+            <div class="options-grid">
+                
+                <div class="option-card" onclick="selectGift('small_chocolate')">
+                    <img src="small_chocolate.png" alt="Small Chocolate" class="game-img">
+                    <p class="option-label">Small Chocolate</p>
+                </div>
+
+                <div class="option-card" onclick="selectGift('big_chocolate')">
+                    <img src="big_chocolate.png" alt="Big Chocolate" class="game-img">
+                    <p class="option-label">Big Chocolate</p>
+                </div>
+
+                <div class="option-card" onclick="selectGift('doll')">
+                    <img src="doll.png" alt="Doll" class="game-img">
+                    <p class="option-label">Doll</p>
+                </div>
+
+                <div class="option-card" onclick="selectGift('money')">
+                    <img src="money.png" alt="Money" class="game-img">
+                    <p class="option-label">Money</p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. MONEY INPUT SCREEN -->
+    <div id="moneyScreen" class="card hidden">
+        <h2>How much money do you want to give?</h2>
+        <input type="number" id="moneyAmountInput" placeholder="Enter amount in ₹" class="money-input" />
+        <br>
+        <button class="btn" onclick="confirmMoney()">Confirm</button>
+    </div>
+
+    <!-- 4. GAME SCREEN -->
+    <div id="gameScreen" class="game-area hidden">
+        <button class="restart-btn" onclick="restartGame()">Play Again</button>
+
+        <!-- Top Sliding Item: Rakhi -->
+        <div id="topRakhi" class="sliding-item slide-from-top">
+            <img id="rakhiImg" src="" alt="Rakhi" class="game-img">
+            <p id="rakhiLabel" class="option-label">Rakhi</p>
+        </div>
+
+        <!-- Center: Rakhi Plate -->
+        <div class="plate-area">
+            <img src="rakhi_plate.png" alt="Rakhi Plate" class="plate-img">
+        </div>
+
+        <!-- Bottom Sliding Item: Selected Gift -->
+        <div id="bottomGift" class="sliding-item slide-from-bottom">
+            <img id="giftImg" src="" alt="Gift" class="game-img">
+            <p id="giftLabel" class="option-label">Gift</p>
+        </div>
+    </div>
+
+    <script>
+        let selectedGift = null;
+        let moneyAmount = 0;
+
+        function showScreen(screenId) {
+            document.getElementById('homeScreen').classList.add('hidden');
+            document.getElementById('giftModal').classList.add('hidden');
+            document.getElementById('moneyScreen').classList.add('hidden');
+            document.getElementById('gameScreen').classList.add('hidden');
+
+            document.getElementById(screenId).classList.remove('hidden');
+        }
+
+        function selectGift(giftType) {
+            selectedGift = giftType;
+            if (giftType === 'money') {
+                showScreen('moneyScreen');
+            } else {
+                startGameScreen();
+            }
+        }
+
+        function confirmMoney() {
+            const inputVal = document.getElementById('moneyAmountInput').value;
+            moneyAmount = Number(inputVal) || 0;
+            startGameScreen();
+        }
+
+        // Updated tier logic: Big Chocolate now triggers Expensive Rakhi, Doll triggers Normal Rakhi
+        function getRakhiType() {
+            if (selectedGift === 'small_chocolate') {
+                return 'Small Rakhi';
+            }
+            if (selectedGift === 'doll') {
+                return 'Normal Rakhi';
+            }
+            if (selectedGift === 'big_chocolate') {
+                return 'Expensive Rakhi';
+            }
+            if (selectedGift === 'money') {
+                if (moneyAmount < 100) return 'Small Rakhi';
+                if (moneyAmount <= 200) return 'Normal Rakhi';
+                return 'Expensive Rakhi';
+            }
+            return 'Normal Rakhi';
+        }
+
+        function startGameScreen() {
+            const rakhiName = getRakhiType();
+            const rakhiImg = document.getElementById('rakhiImg');
+            const giftImg = document.getElementById('giftImg');
+            
+            // Set Rakhi Image & Label
+            if (rakhiName === 'Small Rakhi') {
+                rakhiImg.src = 'small_rakhi.png';
+            } else if (rakhiName === 'Normal Rakhi') {
+                rakhiImg.src = 'normal_rakhi.png';
+            } else {
+                rakhiImg.src = 'expensive_rakhi.png';
+            }
+            document.getElementById('rakhiLabel').innerText = rakhiName;
+
+            // Set Gift Image & Label
+            if (selectedGift === 'money') {
+                giftImg.src = 'money.png';
+                document.getElementById('giftLabel').innerText = `₹${moneyAmount} Cash`;
+            } else {
+                giftImg.src = `${selectedGift}.png`;
+                document.getElementById('giftLabel').innerText = selectedGift.replace('_', ' ');
+            }
+
+            // Reset CSS Animations
+            const topRakhi = document.getElementById('topRakhi');
+            const bottomGift = document.getElementById('bottomGift');
+            
+            topRakhi.classList.remove('slide-from-top');
+            bottomGift.classList.remove('slide-from-bottom');
+            
+            void topRakhi.offsetWidth; // Force reflow
+            
+            topRakhi.classList.add('slide-from-top');
+            bottomGift.classList.add('slide-from-bottom');
+
+            showScreen('gameScreen');
+        }
+
+        function restartGame() {
+            selectedGift = null;
+            moneyAmount = 0;
+            document.getElementById('moneyAmountInput').value = '';
+            showScreen('homeScreen');
+        }
+    </script>
+</body>
+</html>
